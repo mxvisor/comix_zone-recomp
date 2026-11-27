@@ -60,7 +60,7 @@ The Windows 95 version is a piece of history of its own, not a copy of the Mega 
 
 ## What works
 
-- The game plays: the menus, the levels, sound and music, the settings, saved in
+- The game plays through to the end: the menus, every level, sound and music, the settings, saved in
   `COMIX.INI` as the original does.
 - Linux (x86-64, arm64), Windows (x86-64; it also runs under Wine) and Android (arm64),
   with on-screen buttons and a touch on the top strip for the window menu; KBD opens a
