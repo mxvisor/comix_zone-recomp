@@ -1,0 +1,22 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Comix Zone",
+  "wikidata": "Q1114985",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "status": "playable",
+  "targets": ["Windows", "Linux", "Android"],
+  "toolchain": ["SR", "SR-SDK"],
+  "approach": "COMIX.EXE (Windows 95) statically recompiled with SR to llasm and compiled by LLVM; WinG, Miles and the Win32 API come from SR-SDK's runtime on SDL2",
+  "original": {
+    "revision": "Windows 95 CD-ROM, 1996",
+    "sha1": "a1e6f4127c1f7cb9864f398fed40fe39090fff16"
+  },
+  "maintainers": [
+    {"name": "mxvisor", "link": "https://github.com/mxvisor"}
+  ],
+  "links": [
+    {"label": "SR, the static recompiler", "url": "https://github.com/M-HT/SR"}
+  ],
+  "notes": "The sha1 is of COMIX.EXE as the game's installer unpacks it from the CD (COMIX.EX_). The port needs your own copy of the CD."
+}
