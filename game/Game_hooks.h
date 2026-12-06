@@ -52,6 +52,13 @@
  * DestroyWindow and WM_DESTROY with PostQuitMessage; after its message loop
  * the game writes COMIX.INI. */
 #define GAME_WINAPI_DESTROY_MESSAGE 1
+/* SendMessageA: the picture of the mode "Full Screen" comes as WM_COPYDATA; no
+ * message goes to the window procedure (game/WinApi-wing.c) */
+#ifdef __cplusplus
+extern "C"
+#endif
+int Game_SendMessage(unsigned int hwnd, unsigned int msg, unsigned int wparam, unsigned int lparam, unsigned int *result);
+#define GAME_WINAPI_SEND_MESSAGE(hwnd, msg, wparam, lparam, result) Game_SendMessage(hwnd, msg, wparam, lparam, result)
 /* the close button of the window: WM_CLOSE, as Exit of the menu (the original
  * gets it from DefWindowProc's SC_CLOSE), so COMIX.INI is written then too */
 #ifdef __cplusplus

@@ -756,22 +756,21 @@ uint32_t CCALL FindWindowA_c(uint32_t classname, uint32_t windowname)
 /* --- the messages --- */
 
 /* the game sends the picture of its mode "Full Screen" to the window of the
- * display device as a WM_COPYDATA message, and fills the lists of its dialogs */
-uint32_t CCALL SendMessageA_c(uint32_t hwnd, uint32_t msg, uint32_t wparam, uint32_t lparam)
+ * display device as a WM_COPYDATA message; the game answers every message
+ * it sends (GAME_WINAPI_SEND_MESSAGE of Game_hooks.h; the SDK's SendMessageA
+ * has asked the dialogs first) */
+int Game_SendMessage(unsigned int hwnd, unsigned int msg, unsigned int wparam, unsigned int lparam, unsigned int *result)
 {
-    uint32_t result;
-
-    /* the lists of the settings dialogs (WinApi-dialog.c) */
-    if (Winapi_DialogMessage(hwnd, msg, wparam, lparam, &result)) return result;
     WING_LOG("SendMessageA(%08x, %08x, %08x, %08x)\n", hwnd, msg, wparam, lparam);
 
     if (msg == 0x4a) /* WM_COPYDATA */
     {
         wing_copydatastruct *cd = (wing_copydatastruct *)GUEST_MEM(lparam);
 
+        *result = 0;
         if (cd == NULL)
         {
-            return 0;
+            return 1;
         }
 
         WING_LOG("WM_COPYDATA: data %08x, %i bytes, ptr %08x\n", cd->dwData, cd->cbData, cd->lpData);
@@ -824,10 +823,13 @@ uint32_t CCALL SendMessageA_c(uint32_t hwnd, uint32_t msg, uint32_t wparam, uint
             }
         }
 
+        *result = 1;
         return 1;
     }
 
-    return 0;
+    /* any other message: 0, and nothing goes to the window procedure */
+    *result = 0;
+    return 1;
 }
 
 
