@@ -31,10 +31,6 @@
  * The port sends those two messages when the program has no other message. */
 #define GAME_WINAPI_ACTIVATE_APP_ON_IDLE 1
 
-/* The game reads its keys with GetAsyncKeyState; on a touch screen the buttons
- * of game/Game_touchlayout.h press them. */
-#define GAME_WINAPI_TOUCH_GAMEPAD 1
-
 /* The settings of the window menu (Setup Keyboard, Setup Gamepad) and About are
  * dialogs of the EXE: the port shows them over the picture (WinApi-dialog.c). */
 #define GAME_WINAPI_DIALOGS 1
